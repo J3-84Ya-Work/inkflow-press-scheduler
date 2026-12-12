@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* Two colours: ink blue and flare orange (complementary). Everything else is a tint of them.
+   Blue = Inkflow order and actions. Orange = washing, waste, late.
+   To re-theme, change --color-blue / --color-orange and their soft/text variants. */
+@theme {
+  --color-page: #ffffff;
+  --color-tint: #f5f6fc;
+  --color-line: #e2e5f1;
+  --color-text: #0e1336;
+  --color-mute: #666d94;
+  --color-blue: #2433b8;
+  --color-blue-dark: #1a2690;
+  --color-blue-soft: #eaecfa;
+  --color-orange: #ff6a2b;
+  --color-orange-text: #c2410c;
+  --color-orange-soft: #fff0e8;
+}
+@theme inline {
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+}
+
+html { background: var(--color-page); color-scheme: light; }
+body {
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: 2px solid var(--color-blue); outline-offset: 2px; border-radius: 6px; }
+::selection { background: var(--color-blue); color: #fff; }
+
+/* Washing: diagonal orange stripes */
+.hatch {
+  background-image: repeating-linear-gradient(135deg, rgba(255, 106, 43, 0.8) 0 5px, rgba(255, 106, 43, 0.3) 5px 10px);
+}
+.hatch-soft {
+  background-image: repeating-linear-gradient(135deg, rgba(255, 106, 43, 0.5) 0 4px, rgba(255, 106, 43, 0.14) 4px 8px);
+}
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop { from { opacity: 0; scale: 0.98; } to { opacity: 1; scale: 1; } }
+.modal-overlay[data-state="open"] { animation: fade 0.18s ease-out; }
+.modal-panel[data-state="open"] { animation: pop 0.18s ease-out; }
+.menu[data-state="open"] { animation: pop 0.12s ease-out; }
+
+/* react-day-picker */
+.rdp-root {
+  --rdp-accent-color: var(--color-blue);
+  --rdp-accent-background-color: var(--color-blue-soft);
+  --rdp-day-height: 38px;
+  --rdp-day-width: 38px;
+  --rdp-day_button-height: 36px;
+  --rdp-day_button-width: 36px;
+  color: var(--color-text);
+  font-size: 0.875rem;
+}
+.rdp-root .rdp-chevron { fill: var(--color-mute); }
+.rdp-root .rdp-weekday { color: var(--color-mute); font-weight: 500; opacity: 1; }
+.rdp-root .rdp-day_button:hover { background: var(--color-tint); }
+.rdp-root .rdp-today:not(.rdp-selected) { color: var(--color-blue); font-weight: 600; }
+.rdp-root .rdp-selected .rdp-day_button { background: var(--color-blue); color: #fff; border-color: transparent; }
+.rdp-root .rdp-outside { opacity: 0.35; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
