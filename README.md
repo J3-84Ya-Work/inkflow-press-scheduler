@@ -2,7 +2,7 @@
 
 > Orders print jobs by the inks already loaded on the press, so the crew washes fewer ink units and every due date is still met.
 
-**Live demo:** _coming soon_ · Works with any press that has ink units: offset, flexo, gravure.
+**Live demo:** [inkflow-press-scheduler.vercel.app](https://inkflow-press-scheduler.vercel.app) · Works with any press that has ink units: offset, flexo, gravure.
 
 ---
 
